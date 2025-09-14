@@ -1,0 +1,19 @@
+{
+  "name": "@repo/dbschema",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "migration:generate": "pnpm typeorm-ts-node-commonjs migration:generate src/migrations/Init -d src/config/data-source.ts",
+    "migration:run": "pnpm typeorm-ts-node-commonjs migration:run -d src/config/data-source.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3"
+  },
+  "dependencies": {
+    "@nestjs/typeorm": "^11.0.0",
+    "pg": "^8.16.3",
+    "typeorm": "^0.3.26"
+  }
+}
