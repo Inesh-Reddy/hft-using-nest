@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { UserService } from './user.service';
 import { createUserDto } from 'src/dto/create-user.dto';
+import { User } from '@repo/dbschema';
 
 @Controller('user')
 export class UserController {
@@ -18,11 +19,8 @@ export class UserController {
     return this.user.createNewUser(input);
   }
 
-  @Post('/login')
-  userLogin(@Body() input: createUserDto) {
-    console.log(input);
-    const data = this.user.createUser(input);
-    console.log(data);
-    return data;
+  @Delete('/delete')
+  delete(@Param('id') id: User['id']) {
+    return this.user.deleteUser(id);
   }
 }
